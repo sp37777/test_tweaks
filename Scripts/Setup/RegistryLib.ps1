@@ -253,7 +253,7 @@ function Finalize-TweakEnvironment {
 }
 
 # Reads the "settings" of user_choices.json (copied by specialize_custom.ps1 from the flash drive).
-# A key counts as enabled only when it is a JSON true; a key that is absent counts as off.
+# A key counts as enabled only when it is a JSON false; a key that is absent counts as off.
 # No choices file at all (the chooser was closed without saving) means "defaults": apply the tweak.
 # A regex instead of ConvertFrom-Json, because Windows 7 ships PowerShell 2.0 (no ConvertFrom-Json).
 function Should-Apply($key) {
