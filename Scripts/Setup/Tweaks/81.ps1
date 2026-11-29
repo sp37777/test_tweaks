@@ -4,10 +4,9 @@
 # --- PART 1: REMOVE BLOATWARE (APPX) ---
 Write-Host "Removing AppX Bloatware (Keeping Store, Calculator, Photos)..." -ForegroundColor Cyan
 # Remove from the current session
-Get-AppxPackage -AllUsers | Where-Object {$_.Name -notmatch 'Store|Calculator|Photos'} | Remove-AppxPackage -ErrorAction SilentlyContinue
+Get-AppxPackage -AllUsers | Where-Object {$_.Name -notmatch 'Store|Camera|Reader|Scan'} | Remove-AppxPackage -ErrorAction SilentlyContinue
 # Provisioning prevents them from ever coming back for new users
-Get-AppxProvisionedPackage -Online | Where-Object {$_.DisplayName -notmatch 'Store|Calculator|Photos'} | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
-
+Get-AppxProvisionedPackage -Online | Where-Object {$_.DisplayName -notmatch 'Store|Camera|Reader|Scan'} | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
 # Use this to find the header in the SAME directory
 . (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Definition) "Header.ps1")
 
@@ -36,7 +35,7 @@ Apply-SystemTweak "SOFTWARE\Policies\Microsoft\Windows\DataCollection" "AllowTel
 # Disable Location Services
 Apply-SystemTweak "SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" "DisableLocation" 1
 # Disable SmartScreen (Optional, but common in privacy tweaks)
-Apply-SystemTweak "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" "SmartScreenEnabled" "Off"
+#Apply-SystemTweak "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" "SmartScreenEnabled" "Off"
 
 # Windows Defender Removal/Disabling
 Apply-SystemTweak "SOFTWARE\Policies\Microsoft\Windows Defender" "DisableAntiSpyware" 1
