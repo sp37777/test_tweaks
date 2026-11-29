@@ -65,12 +65,12 @@ if( Should-Apply 'DisableSilentApps' ) {
     Write-Host "Preventing Windows 10 from auto-installing suggested apps..."
     
     $path = "SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
-    Apply-SystemTweak $path "SilentInstalledAppsEnabled" 0 "DWord"
-    Apply-SystemTweak $path "PreInstalledAppsEnabled" 0 "DWord"
-    Apply-SystemTweak $path "OemPreInstalledAppsEnabled" 0 "DWord"
-    Apply-SystemTweak $path "SystemPaneSuggestionsEnabled" 0 "DWord"
+    Apply-UserTweak $path "SilentInstalledAppsEnabled" 0 "DWord"
+    Apply-UserTweak $path "PreInstalledAppsEnabled" 0 "DWord"
+    Apply-UserTweak $path "OemPreInstalledAppsEnabled" 0 "DWord"
+    Apply-UserTweak $path "SystemPaneSuggestionsEnabled" 0 "DWord"
 }
 
 if( Should-Apply 'DisableAppraiser' ) {
-    Get-ScheduledTask -TaskName "Microsoft Compatibility Appraiser" -TaskPath "\Microsoft\Windows\Application Experience\" | Disable-ScheduledTask
+    Get-ScheduledTask -TaskName "Microsoft Compatibility Appraiser" -TaskPath "\Microsoft\Windows\Application Experience\" -ErrorAction SilentlyContinue | Disable-ScheduledTask -ErrorAction SilentlyContinue | Out-Null
 }

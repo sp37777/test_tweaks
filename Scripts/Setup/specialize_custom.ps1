@@ -84,12 +84,12 @@ try {
         switch ($osVersion) {
             "11" {
                 $label = "Windows 11" # Defining the variable will not be added to array
-                "11.ps1"; "expand_taskmgr_win_11" # Lined will be added to array
+                "11.ps1"; "expand_taskmgr_win_11.ps1" # Lined will be added to array
                 $81_plus; $10_11 # Arrays will be merged to the array
             }
             "10" {
                 $label = "Windows 10"
-                "10.ps1"; "expand_taskmgr_win_10"; "expand_ribbon_win81_win10.ps1"
+                "10.ps1"; "expand_taskmgr_win_10.ps1"; "expand_ribbon_win81_win10.ps1"
                 $81_plus; $10_11
             }
             "8.1" {

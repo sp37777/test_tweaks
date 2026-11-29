@@ -26,8 +26,15 @@ if (Test-Path $choicesPath) {
 }
 
 # 2. Check for existence (Using WMI for language independence)
+# "net user" prints to stderr when the account does not exist. With 2>&1 and the caller's
+# $ErrorActionPreference = 'Stop' (Windows PowerShell 5.1) that becomes a terminating NativeCommandError,
+# so the preference is relaxed for this one call and the exit code is used instead of $?.
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 net user "$targetUser" >$null 2>&1
-if ($?) {
+$userExists = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prevEap
+if ($userExists) {
     Write-Host "User '$targetUser' already exists. Skipping creation."
 } else {
     # 3. Create User with Empty Password

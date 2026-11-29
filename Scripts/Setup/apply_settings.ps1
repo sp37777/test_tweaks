@@ -280,7 +280,7 @@ try {
     $summary = @($script:Choices.settings.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ', '
     Write-Log "Settings: $summary"
     foreach ($p in $script:Choices.settings.PSObject.Properties) {
-        if ($KnownKeys -notcontains $p.Name) { Write-Log "WARN   unknown setting ignored: $($p.Name)" }
+        if ($KnownKeys -notcontains $p.Name) { Write-Log "INFO   not handled here (read by the Tweaks scripts via Should-Apply): $($p.Name)" }
     }
 
     # --- 1. user account ---
